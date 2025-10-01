@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri Septiani - Laman Pribadi & Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0A0A0A;
+            --card-bg: rgba(23, 23, 23, 0.5);
+            --text-primary: #f2f2f2;
+            --text-secondary: #a3a3a3;
+            --accent-tosca: #5eead4;
+            --accent-ungu: #c4b5fd;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            background-image: radial-gradient(at 10% 90%, hsla(165, 78%, 70%, 0.15) 0px, transparent 50%),
+                              radial-gradient(at 90% 10%, hsla(255, 98%, 72%, 0.15) 0px, transparent 50%);
+        }
+
+        #cursor-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(
+                600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+                rgba(196, 181, 253, 0.08),
+                transparent 40%
+            );
+            z-index: 100;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-tosca), var(--accent-ungu));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            transition: all 0.1s ease-out;
+            will-change: transform;
+        }
+
+        .card-content {
+            transform: translateZ(20px);
+        }
+        
+        .reveal {
+            opacity: 0;
+            filter: blur(5px);
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.8s ease-out, filter 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+        
+        .social-link {
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .social-link:hover {
+            color: var(--accent-tosca);
+            transform: scale(1.1);
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .nav-link.active {
+            color: var(--accent-tosca);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="cursor-spotlight"></div>
+
+    <!-- Sticky Nav Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur flex-none transition-colors duration-500 bg-slate-900/75 border-b border-slate-500/30">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="font-bold text-lg gradient-text">Tri Septiani</a>
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#materi" class="nav-link hover:text-accent-tosca transition-colors">Materi</a>
+                    <a href="#strategi" class="nav-link hover:text-accent-tosca transition-colors">SWOT</a>
+                    <a href="#porter" class="nav-link hover:text-accent-tosca transition-colors">Porter</a>
+                    <a href="#proyek" class="nav-link hover:text-accent-tosca transition-colors">Proyek</a>
+                    <a href="#rekan" class="nav-link hover:text-accent-tosca transition-colors">Rekan</a>
+                </nav>
+                <button id="hamburger-button" class="p-2 -mr-2 lg:hidden" aria-label="Open menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 lg:hidden transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="absolute inset-0 bg-black/50" id="mobile-menu-overlay"></div>
+        <div class="relative w-80 h-full bg-slate-900 ml-auto p-8 flex flex-col">
+            <button id="close-button" class="absolute top-6 right-6 p-2" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <nav class="mt-16">
+                <ul class="flex flex-col space-y-6 text-lg">
+                    <li><a href="#materi" class="nav-link">Materi Kuliah</a></li>
+                    <li><a href="#strategi" class="nav-link">Analisis SWOT</a></li>
+                    <li><a href="#porter" class="nav-link">Analisis Porter</a></li>
+                    <li><a href="#opensource" class="nav-link">Open Source</a></li>
+                    <li><a href="#proyek" class="nav-link">Proyek</a></li>
+                    <li><a href="#rekan" class="nav-link">Rekan Seminar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-screen-xl mx-auto px-6 lg:px-8">
+        <main>
+            <!-- Hero/About Section -->
+            <section id="about" class="py-20 lg:py-32 text-center">
+                <img class="rounded-full w-32 h-32 border-4 border-slate-700 object-cover mx-auto" src="trisep.jpg" alt="Foto profil Tri Septiani">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mt-8">
+                    <span class="gradient-text">Tri Septiani</span>
+                </h1>
+                <h2 class="mt-3 text-lg sm:text-xl font-medium tracking-tight text-slate-300">Software Engineering Student</h2>
+                <p class="mt-6 max-w-xl mx-auto leading-relaxed text-slate-400">
+                    Mahasiswa Teknik Informatika di Universitas Lampung dengan fokus pada Rekayasa Perangkat Lunak. Saya memiliki passion dalam merancang dan membangun solusi digital yang efisien dan solutif, dari analisis kebutuhan hingga implementasi.
+                </p>
+                <div class="mt-8 flex items-center justify-center gap-6 text-slate-400">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="mailto:email@example.com" class="social-link" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </a>
+                </div>
+            </section>
+            
+            <section id="materi" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <h3 class="text-xl font-bold text-slate-200 mb-4">Materi Kuliah & Fondasi Strategis</h3>
+                    <div class="card space-y-2 p-2">
+                       <details class="group">
+                            <summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+                                <h4 class="font-semibold text-purple-300">Kekuatan Pendatar Dunia</h4>
+                                <div class="text-slate-500 transition-transform duration-300 group-open:rotate-180">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </summary>
+                            <div class="px-4 pb-4"><div class="card-content text-sm text-slate-400 leading-relaxed">
+                                Kekuatan pendatar dunia yang saya pilih adalah <strong class="text-slate-300">The Steroids</strong>, yaitu perkembangan teknologi digital, internet, dan perangkat mobile. Friedman menjelaskan bahwa faktor ini mempercepat komunikasi, kolaborasi, serta akses data lintas batas. Teknologi digital membuat proses yang sebelumnya manual dapat dilakukan secara lebih cepat, efisien, dan transparan. Hal ini sangat relevan dalam mendukung transformasi menuju layanan berbasis digital, misalnya pada sistem arsip dokumen maupun sistem pelacakan status layanan yang membutuhkan keterbukaan informasi dan akses real-time.
+                            </div></div>
+                        </details>
+                         <hr class="border-slate-800">
+                         <details class="group">
+                            <summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+                                <h4 class="font-semibold text-purple-300">Kompetensi Kurikulum PSTI</h4>
+                                 <div class="text-slate-500 transition-transform duration-300 group-open:rotate-180">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </summary>
+                            <div class="px-4 pb-4"><div class="card-content text-sm text-slate-400 leading-relaxed">
+                               Kompetensi yang Saya pilih adalah <strong class="text-slate-300">Rekayasa Perangkat Lunak (RPL)</strong>. Kompetensi ini mencakup kemampuan dalam menganalisis kebutuhan, merancang arsitektur sistem, mengimplementasikan perangkat lunak, hingga melakukan pengujian. Penguasaan kompetensi ini sangat relevan karena skripsi maupun kerja praktik yang direncanakan berfokus pada pengembangan aplikasi berbasis web. Selain itu, kompetensi ini juga merupakan bagian inti dari kurikulum PSTI yang terintegrasi dalam mata kuliah Rekayasa Perangkat Lunak, Basis Data, serta Pemrograman.
+                            </div></div>
+                        </details>
+                         <hr class="border-slate-800">
+                         <details class="group">
+                            <summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+                                <h4 class="font-semibold text-purple-300">SWEBOK Knowledge Areas</h4>
+                                 <div class="text-slate-500 transition-transform duration-300 group-open:rotate-180">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </summary>
+                            <div class="px-4 pb-4"><div class="card-content text-sm text-slate-400 leading-relaxed">
+                                Dari beberapa knowledge area yang ada di SWEBOK, saya memilih: <strong class="text-slate-300">Software Requirements, Software Design, Software Construction, Software Testing, dan Software Engineering Management</strong>.
+                                <ul class="list-disc list-outside space-y-2 mt-2 pl-4">
+                                    <li><strong>Requirements:</strong> Memastikan kebutuhan pengguna diterjemahkan menjadi spesifikasi sistem yang jelas.</li>
+                                    <li><strong>Design:</strong> Merancang arsitektur sistem, basis data, dan antarmuka pengguna agar terstruktur dan mudah digunakan.</li>
+                                    <li><strong>Construction:</strong> Implementasi sistem berbasis web sesuai rancangan, dengan metode Agile yang fleksibel.</li>
+                                    <li><strong>Testing:</strong> Memastikan kualitas sistem, keakuratan data, dan keandalan fitur.</li>
+                                    <li><strong>Management:</strong> Mendukung perencanaan dan pengelolaan proyek dengan metode Agile yang menekankan iterasi dan adaptasi.</li>
+                                </ul>
+                            </div></div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strategi" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <h3 class="text-xl font-bold text-slate-200 mb-4">Analisis SWOT</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card p-6"><div class="card-content"><h4 class="font-bold text-teal-300 mb-2">S - Strengths (Kekuatan)</h4><ul class="list-disc list-inside text-sm text-slate-300 space-y-1"><li>Dasar pemrograman web (HTML, CSS, JS, Python).</li><li>Pengalaman dalam pengembangan aplikasi web.</li><li>Terbiasa dengan tools project management (Trello, GitHub).</li></ul></div></div>
+                        <div class="card p-6"><div class="card-content"><h4 class="font-bold text-pink-400 mb-2">W - Weaknesses (Kelemahan)</h4><ul class="list-disc list-inside text-sm text-slate-300 space-y-1"><li>Kemampuan desain UI/UX belum mahir.</li><li>Masih belajar framework modern (Laravel, React).</li><li>Manajemen waktu yang perlu ditingkatkan.</li></ul></div></div>
+                        <div class="card p-6"><div class="card-content"><h4 class="font-bold text-blue-400 mb-2">O - Opportunities (Peluang)</h4><ul class="list-disc list-inside text-sm text-slate-300 space-y-1"><li>Tingginya kebutuhan aplikasi di era digital.</li><li>Banyak sumber belajar online untuk upgrade skill.</li><li>Dukungan dari rekan tim dalam proyek.</li></ul></div></div>
+                        <div class="card p-6"><div class="card-content"><h4 class="font-bold text-violet-400 mb-2">T - Threats (Ancaman)</h4><ul class="list-disc list-inside text-sm text-slate-300 space-y-1"><li>Persaingan ketat dengan developer lain.</li><li>Perkembangan teknologi yang sangat cepat.</li><li>Munculnya platform instan sebagai alternatif.</li></ul></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="porter" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <div class="card">
+                        <details class="group">
+                            <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                                <h3 class="text-xl font-bold text-slate-200">Analisis Lima Kekuatan Porter</h3>
+                                <div class="text-slate-500 transition-transform duration-300 group-open:rotate-180">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </summary>
+                            <div class="p-6 pt-0"><div class="card-content">
+                                <ul class="space-y-4">
+                                    <li><strong class="font-semibold text-purple-300">Ancaman Pendatang Baru:</strong><span class="text-slate-400 ml-2 text-sm">Tinggi, karena bidang pengembangan web mudah dimasuki. Diferensiasi fitur menjadi kunci.</span></li>
+                                    <li><strong class="font-semibold text-purple-300">Kekuatan Pemasok:</strong><span class="text-slate-400 ml-2 text-sm">Signifikan, karena penyedia layanan hosting, domain, dan cloud memengaruhi kualitas dan biaya.</span></li>
+                                    <li><strong class="font-semibold text-purple-300">Kekuatan Pembeli:</strong><span class="text-slate-400 ml-2 text-sm">Tinggi, karena pengguna menginginkan aplikasi berkualitas dengan harga terjangkau.</span></li>
+                                    <li><strong class="font-semibold text-purple-300">Ancaman Produk Pengganti:</strong><span class="text-slate-400 ml-2 text-sm">Ada, yaitu platform instan (WordPress) atau aplikasi komersial. Keunikan sistem menjadi penting.</span></li>
+                                    <li><strong class="font-semibold text-purple-300">Persaingan Industri:</strong><span class="text-slate-400 ml-2 text-sm">Sangat ketat. Keunggulan desain dan performa menjadi pembeda utama.</span></li>
+                                </ul>
+                            </div></div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="opensource" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <div class="flex items-center gap-4 mb-4">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-git-branch w-6 h-6 text-purple-300"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+                        <h3 class="text-xl font-bold text-slate-200">Filosofi Open Source</h3>
+                    </div>
+                    <div class="card p-6"><div class="card-content">
+                        <p class="text-slate-300 leading-relaxed">
+                            Saya percaya pada kekuatan kolaborasi dan transparansi yang menjadi inti dari filosofi <strong class="text-purple-300">open source</strong>. Pembangunan perangkat lunak modern bukan lagi usaha individu, melainkan sebuah ekosistem di mana kita membangun di atas karya orang lain, berbagi pengetahuan, dan berkontribusi kembali kepada komunitas. Prinsip ini tidak hanya mempercepat inovasi, tetapi juga menghasilkan perangkat lunak yang lebih tangguh, aman, dan mudah diakses oleh semua orang.
+                        </p>
+                    </div></div>
+                </div>
+            </section>
+
+            <section id="proyek" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <h3 class="text-xl font-bold text-slate-200 mb-4">Proyek Unggulan</h3>
+                     <div class="space-y-6">
+                        <div class="card p-6"><div class="card-content"><h4 class="text-lg font-semibold text-purple-300 mb-2">Kerja Praktik: Sistem Arsip Digital & Tracking</h4><p class="text-slate-300">Implementasi Metode Agile untuk membangun sistem arsip digital dan pelacakan status sertifikat tanah berbasis web di Kantor Pertanahan Kab. Lampung Timur.</p></div></div>
+                        <div class="card p-6"><div class="card-content"><h4 class="text-lg font-semibold text-purple-300 mb-2">Skripsi: Sistem Informasi Pertanahan Terintegrasi</h4><p class="text-slate-300">Rancang bangun sistem informasi pertanahan terintegrasi dengan fitur tracking dan dashboard visualisasi data menggunakan Metode Agile, sebagai kelanjutan dari proyek KP.</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rekan" class="mb-24 space-y-8">
+                <div class="reveal">
+                    <div class="card">
+                        <details class="group">
+                            <summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+                                <div class="flex items-center gap-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users w-6 h-6 text-teal-300"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    <h3 class="text-xl font-bold text-slate-200">Rekan Seminar & Kolaborasi</h3>
+                                </div>
+                                <div class="text-slate-500 transition-transform duration-300 group-open:rotate-180">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
+                            </summary>
+                            <div class="p-6 pt-0"><div class="card-content">
+                                <ul class="space-y-4 text-sm">
+                                    <li><strong class="font-semibold text-teal-300">Erlin Sari Ramadhani:</strong><span class="text-slate-400 ml-2">Prediksi Jumlah Pengajuan, Waktu Penyelesaian, dan Rekomendasi Surat Akademik Menggunakan Algoritma Machine Learning.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Zahra Aulia Nafisha:</strong><span class="text-slate-400 ml-2">Evaluasi Penerapan Keamanan Informasi pada Sistem Informasi Akademik Universitas Lampung Berdasarkan ISO/IEC 27001.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Dhini Vadila Sari:</strong><span class="text-slate-400 ml-2">Pengembangan Sistem Antrian Online Berbasis Web dan Mobile untuk Layanan Perbankan Menggunakan Metode Waterfall.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Eugenia Grasella Maia:</strong><span class="text-slate-400 ml-2">Implementasi Data Mining dengan Metode Decision Tree dalam Evaluasi Kelayakan Kredit Nasabah.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Luthfi Muthathohirin:</strong><span class="text-slate-400 ml-2">Penerapan Artificial Intelligence untuk Prediksi Hasil Panen Padi Berdasarkan Data Cuaca dan Kualitas Tanah.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Dimas Faqih N. A. R:</strong><span class="text-slate-400 ml-2">Desain dan Implementasi Progressive Web Application untuk Monitoring Progres Kerja Praktik Mahasiswa.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Muhammad Hafiz Assyifa:</strong><span class="text-slate-400 ml-2">Studi Komparatif Penggunaan Light Mode vs. Dark Mode terhadap Keterbacaan Teks dan Tingkat Kelelahan Mata.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Gerhana Malik Ibrahim:</strong><span class="text-slate-400 ml-2">Rancang Bangun Aplikasi Monitoring Kesehatan Mental Mahasiswa Berbasis Mobile.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Andi Muhammad Daffa Ramadhan:</strong><span class="text-slate-400 ml-2">Rancang Bangun Sistem Informasi Manajemen Startup dengan Metode Waterfall dan Analisis Business Model Canva.</span></li>
+                                    <li><strong class="font-semibold text-teal-300">Adinda Salsabilla:</strong><span class="text-slate-400 ml-2">Pengembangan Model Prediksi Kelulusan Tepat Waktu Menggunakan Machine Learning LSTM.</span></li>
+                                </ul>
+                            </div></div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="bg-slate-900/50 border-t border-slate-800">
+        <div class="max-w-screen-xl mx-auto px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-lg font-bold gradient-text">Tri Septiani</h3>
+                    <p class="text-sm text-slate-400 mt-2">2315061036</p>
+                    <p class="text-sm text-slate-400">Teknik Informatika, Universitas Lampung</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <h4 class="font-semibold text-slate-200">Hubungi Saya</h4>
+                     <div class="mt-4 flex items-center justify-center md:justify-end gap-6 text-slate-400">
+                         <a href="#" class="social-link" aria-label="GitHub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                         <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                         <a href="mailto:email@example.com" class="social-link" aria-label="Email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+                <p>&copy; 2025 Tri Septiani. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Logic
+            const hamburgerButton = document.getElementById('hamburger-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeButton = document.getElementById('close-button');
+            const menuOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileNavLinks = document.querySelectorAll('.nav-link');
+
+            const openMenu = () => mobileMenu.classList.remove('translate-x-full');
+            const closeMenu = () => mobileMenu.classList.add('translate-x-full');
+
+            hamburgerButton.addEventListener('click', openMenu);
+            closeButton.addEventListener('click', closeMenu);
+            menuOverlay.addEventListener('click', closeMenu);
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Spotlight Effect
+            const spotlight = document.getElementById('cursor-spotlight');
+            window.addEventListener('mousemove', e => {
+                spotlight.style.setProperty('--mouse-x', `${e.clientX}px`);
+                spotlight.style.setProperty('--mouse-y', `${e.clientY}px`);
+            });
+
+            // 3D Tilt Effect
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const { width, height } = rect;
+                    const rotateX = (y / height - 0.5) * -15; // Invert for natural feel
+                    const rotateY = (x / width - 0.5) * 15;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+                });
+            });
+
+            // Reveal on Scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Active Nav Link on Scroll
+            const sections = document.querySelectorAll('main section[id]');
+            const allNavLinks = document.querySelectorAll('.nav-link');
+            
+            const updateActiveNav = (id) => {
+                allNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateActiveNav(entry.target.id);
+                    }
+                });
+            }, { rootMargin: "-40% 0px -60% 0px" });
+            
+            sections.forEach(section => navObserver.observe(section));
+        });
+    </script>
+</body>
+</html>
+
